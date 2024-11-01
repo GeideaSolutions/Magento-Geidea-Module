@@ -37,16 +37,10 @@ class VaultSaleUrlBuilder implements BuilderInterface
 
         if ($this->config->getValue('env') === 'EGY-PROD') {
             $this->payByTokenUrl = 'https://api.merchant.geidea.net/pgw/api/v1/direct/pay/token';
-        } elseif ($this->config->getValue('env') === 'EGY-PREPROD') {
-            $this->payByTokenUrl = 'https://api-merchant.staging.geidea.net/pgw/api/v1/direct/pay/token';
         } elseif ($this->config->getValue('env') === 'UAE-PROD') {
-            $this->payByTokenUrl = 'https://api.merchant.geidea.ae/pgw/api/v1/direct/pay/token';
-        } elseif ($this->config->getValue('env') === 'UAE-PREPROD') {
-            $this->payByTokenUrl = 'https://api-merchant.staging.geidea.ae/pgw/api/v1/direct/pay/token';
+            $this->payByTokenUrl = 'https://api.geidea.ae/pgw/api/v1/direct/pay/token';
         } elseif ($this->config->getValue('env') === 'KSA-PROD') {
             $this->payByTokenUrl = 'https://api.ksamerchant.geidea.net/pgw/api/v1/direct/pay/token';
-        } elseif ($this->config->getValue('env') === 'KSA-PREPROD') {
-            $this->payByTokenUrl = 'https://api-ksamerchant.staging.geidea.net/pgw/api/v1/direct/pay/token';
         }
     }
 

@@ -37,16 +37,10 @@ class RefundUrlBuilder implements BuilderInterface
 
         if ($this->config->getValue('env') === 'EGY-PROD') {
             $this->refundUrl = 'https://api.merchant.geidea.net/pgw/api/v1/direct/refund';
-        } elseif ($this->config->getValue('env') === 'EGY-PREPROD') {
-            $this->refundUrl = 'https://api-merchant.staging.geidea.net/pgw/api/v1/direct/refund';
         } elseif ($this->config->getValue('env') === 'UAE-PROD') {
-            $this->refundUrl = 'https://api.merchant.geidea.ae/pgw/api/v1/direct/refund';
-        } elseif ($this->config->getValue('env') === 'UAE-PREPROD') {
-            $this->refundUrl = 'https://api-merchant.staging.geidea.ae/pgw/api/v1/direct/refund';
+            $this->refundUrl = 'https://api.geidea.ae/pgw/api/v1/direct/refund';
         } elseif ($this->config->getValue('env') === 'KSA-PROD') {
             $this->refundUrl = 'https://api.ksamerchant.geidea.net/pgw/api/v1/direct/refund';
-        } elseif ($this->config->getValue('env') === 'KSA-PREPROD') {
-            $this->refundUrl = 'https://api-ksamerchant.staging.geidea.net/pgw/api/v1/direct/refund';
         }
     }
 

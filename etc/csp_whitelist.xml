@@ -5,26 +5,37 @@
         <policy id="script-src">
             <values>
                 <value id="geidea-scripts" type="host">*.geidea.net</value>
+                <value id="geidea-scripts-ae" type="host">*.geidea.ae</value>
             </values>
         </policy>
         <policy id="connect-src">
             <values>
                 <value id="geidea-bodies" type="host">*.geidea.net</value>
+                <value id="geidea-bodies-ae" type="host">*.geidea.ae</value>
             </values>
         </policy>
         <policy id="img-src">
             <values>
                 <value id="geidea-images" type="host">*.geidea.net</value>
+                <value id="geidea-images-ae" type="host">*.geidea.ae</value>
             </values>
         </policy>
         <policy id="font-src">
             <values>
                 <value id="geidea-fonts" type="host">*.geidea.net</value>
+                <value id="geidea-fonts-ae" type="host">*.geidea.ae</value>
             </values>
         </policy>
         <policy id="style-src">
             <values>
                 <value id="geidea-styles" type="host">*.geidea.net</value>
+                <value id="geidea-styles-ae" type="host">*.geidea.ae</value>
+            </values>
+        </policy>
+        <policy id="frame-src">
+            <values>
+                <value id="geidea-frame" type="host">*.geidea.net</value>
+                <value id="geidea-frame-ae" type="host">*.geidea.ae</value>
             </values>
         </policy>
     </policies>

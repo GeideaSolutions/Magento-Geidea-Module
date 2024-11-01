@@ -25,16 +25,10 @@ class JsSdkScript extends Template
         switch ($env) {
             case 'EGY-PROD':
                 return 'https://www.merchant.geidea.net/hpp/geideaCheckout.min.js';
-            case 'EGY-PREPROD':
-                return 'https://www-merchant.staging.geidea.net/hpp/geideaCheckout.min.js';
             case 'UAE-PROD':
-                return 'https://www.merchant.geidea.ae/hpp/geideaCheckout.min.js';
-            case 'UAE-PREPROD':
-                return 'https://www-merchant.staging.geidea.ae/hpp/geideaCheckout.min.js';
+                return 'https://payments.geidea.ae/hpp/geideaCheckout.min.js';
             case 'KSA-PROD':
                 return 'https://www.ksamerchant.geidea.net/hpp/geideaCheckout.min.js';
-            case 'KSA-PREPROD':
-                return 'https://www-ksamerchant.staging.geidea.net/hpp/geideaCheckout.min.js';
             default:
                 return '';
         }

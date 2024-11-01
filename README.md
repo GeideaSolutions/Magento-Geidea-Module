@@ -1,7 +1,7 @@
 === Geidea Online Payments for Magento ===
 
 Contributors: kanti-kiran
-Version: 4.1.0
+Version: 4.3.0
 Tags: credit card, geidea, Apple Pay, payment, payment for magento, payment request, magento, buy now pay later, bnpl
 Requires at least: 2.4.0 or later
 Requires PHP: 8.0.2
@@ -104,3 +104,15 @@ Before running any update make sure to back up your website!
 
 = 4.1.0 - 2024-03-26 =
 * Environment configuration
+
+= 4.2.0 - 2024-10-24 =
+* Environment updated
+* amount formating fix
+
+= 4.2.1 - 2024-10-28 =
+* framesrc updated
+
+= 4.3.0 - 2024-11-01 =
+* tabby tamara bnpl fix
+* hpp page error fix
+* uae payment fix

@@ -19,24 +19,12 @@ class EnvOptions implements ArrayInterface
                 'label' => __('EGY-PROD')
             ],
             [
-                'value' => 'EGY-PREPROD',
-                'label' => __('EGY-PREPROD')
-            ],
-            [
                 'value' => 'UAE-PROD',
                 'label' => __('UAE-PROD')
             ],
             [
-                'value' => 'UAE-PREPROD',
-                'label' => __('UAE-PREPROD')
-            ],
-            [
                 'value' => 'KSA-PROD',
                 'label' => __('KSA-PROD')
-            ],
-            [
-                'value' => 'KSA-PREPROD',
-                'label' => __('KSA-PREPROD')
             ],
         ];
     }

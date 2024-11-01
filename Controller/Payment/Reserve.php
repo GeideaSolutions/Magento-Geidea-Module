@@ -90,7 +90,7 @@ class Reserve extends AbstractAction
             $quote->reserveOrderId();
             $this->cartRepository->save($quote);
 
-            $response['amount'] = number_format(round($quote->getBaseGrandTotal(), 2), 2);
+            $response['amount'] = number_format($quote->getBaseGrandTotal(), 2, '.', '');
             $response['currency'] = $quote->getBaseCurrencyCode();
             $response['orderId'] = $quote->getReservedOrderId();
             

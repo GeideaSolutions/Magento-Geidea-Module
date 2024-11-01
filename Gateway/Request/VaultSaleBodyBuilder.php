@@ -1,4 +1,5 @@
 <?php
+
 namespace Geidea\Payment\Gateway\Request;
 
 use Magento\Payment\Gateway\Request\BuilderInterface;
@@ -44,7 +45,7 @@ class VaultSaleBodyBuilder implements BuilderInterface
 
         $result = [
             'body' => [
-                'amount' => round($order->getBaseGrandTotal(), 2),
+                'amount' => number_format($order->getBaseGrandTotal(), 2, '.', ''),
                 'currency' => $order->getOrderCurrencyCode(),
                 'tokenId' => $token->getGatewayToken()
             ]

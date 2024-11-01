@@ -49,7 +49,7 @@ class Info extends ConfigurableInfo
             case 'totalAuthorizedAmount':
             case 'totalCapturedAmount':
             case 'totalRefundedAmount':
-                return number_format($value, 2);
+                return number_format($value, 2, '.', '');
         }
         
         return parent::getValueView($field, $value);

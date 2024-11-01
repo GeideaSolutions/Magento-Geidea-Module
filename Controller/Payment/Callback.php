@@ -119,7 +119,7 @@ class Callback extends AppAction implements
 
         $order = $payload['order'];
 
-        $amount = number_format($order['amount'], 2);
+        $amount = number_format($order['amount'], 2, '.', '');
         $currency = $order['currency'];
         $order_id = $order['orderId'];
         $order_status = $order['status'];

@@ -63,16 +63,10 @@ class CreateSession extends Action
 
         if ($this->config->getValue('env') === 'EGY-PROD') {
             $this->createSessionUrl = 'https://api.merchant.geidea.net/payment-intent/api/v2/direct/session';
-        } elseif ($this->config->getValue('env') === 'EGY-PREPROD') {
-            $this->createSessionUrl = 'https://api-merchant.staging.geidea.net/payment-intent/api/v2/direct/session';
         } elseif ($this->config->getValue('env') === 'UAE-PROD') {
-            $this->createSessionUrl = 'https://api.merchant.geidea.ae/payment-intent/api/v2/direct/session';
-        } elseif ($this->config->getValue('env') === 'UAE-PREPROD') {
-            $this->createSessionUrl = 'https://api-merchant.staging.geidea.ae/payment-intent/api/v2/direct/session';
+            $this->createSessionUrl = 'https://api.geidea.ae/payment-intent/api/v2/direct/session';
         } elseif ($this->config->getValue('env') === 'KSA-PROD') {
             $this->createSessionUrl = 'https://api.ksamerchant.geidea.net/payment-intent/api/v2/direct/session';
-        } elseif ($this->config->getValue('env') === 'KSA-PREPROD') {
-            $this->createSessionUrl = 'https://api-ksamerchant.staging.geidea.net/payment-intent/api/v2/direct/session';
         }
     }
 
@@ -90,16 +84,38 @@ class CreateSession extends Action
         $merchantLogoUrl = null;
         $relativeMerchantLogoUrl = $this->config->getValue("merchantLogo", $storeId);
         $timestamp = date("n/d/Y g:i:s A");
-        $signature = $this->generateSignature($this->config->getValue('merchantKey'), number_format(round($quote->getBaseGrandTotal(), 2), 2), $quote->getBaseCurrencyCode(), (string) $quote->getReservedOrderId(), $this->config->getValue('merchantPassword'), $timestamp);
+        $signature = $this->generateSignature($this->config->getValue('merchantKey'), number_format($quote->getBaseGrandTotal(), 2, '.', ''), $quote->getBaseCurrencyCode(), (string) $quote->getReservedOrderId(), $this->config->getValue('merchantPassword'), $timestamp);
         if ($relativeMerchantLogoUrl != '') {
             $origMerchantLogoUrl = $baseMediaUrl . $relativeMerchantLogoUrl;
             $merchantLogoUrl = str_replace('http://', 'https://', $origMerchantLogoUrl);
         }
+
+        $quoteItems = [];
+        $aggregatedItems = [];
+        foreach ($quote->getAllItems() as $item) {
+            $product = $item->getProduct();
+            $sku = $product->getSku() ? (string)$product->getSku() : (string)$item->getItemId();
+
+            if (!isset($aggregatedItems[$sku])) {
+                $aggregatedItems[$sku] = [
+                    "merchantItemId" => (string)$item->getItemId(),
+                    "name" => $item->getName(),
+                    "description" => $item->getName(),
+                    "categories" => "categories",
+                    "count" => (int)$item->getQty(),
+                    "price" => number_format($product->getPrice(), 2, '.', ''),
+                    "sku" => $sku,
+                ];
+            }
+        }
+        $quoteItems = array_values($aggregatedItems);
+
         $sessionRequestPayload = array(
             'merchantPublicKey' => $this->config->getValue('merchantKey'),
             'apiPassword' => $this->config->getValue('merchantPassword'),
             'callbackUrl' =>  $this->url->getBaseUrl() . "/geidea/payment/callback",
-            'amount' => number_format(round($quote->getBaseGrandTotal(), 2), 2),
+            'returnUrl' =>  $this->url->getUrl('checkout/onepage/success'),
+            'amount' => number_format($quote->getBaseGrandTotal(), 2, '.', ''),
             'currency' => $quote->getBaseCurrencyCode(),
             'language' => 'en',
             'timestamp' => $timestamp,
@@ -112,8 +128,10 @@ class CreateSession extends Action
             'customer' => array(
                 'create' => false,
                 'setDefaultMethod' => false,
-                'email' => $billingAddress->getEmail(),
-                'phoneNumber' => null,
+                'email' => $billingAddress->getEmail() ? $billingAddress->getEmail() : ($shippingAddress->getEmail() ? $shippingAddress->getEmail() : null),
+                'phoneNumber' => $billingAddress->getTelephone() ? $billingAddress->getTelephone() : ($shippingAddress->getTelephone() ? $shippingAddress->getTelephone() : null),
+                "firstName" =>  $billingAddress->getFirstname() ? $billingAddress->getFirstname() : ($shippingAddress->getFirstname() ? $shippingAddress->getFirstname() : null),
+                "lastName" => $billingAddress->getLastname() ? $billingAddress->getLastname() : ($shippingAddress->getLastname() ? $shippingAddress->getLastname() : null),
                 'address' => array(
                     'billing' => array(
                         'country' => $this
@@ -152,6 +170,7 @@ class CreateSession extends Action
             ),
             'order' => array(
                 'integrationType' => 'Plugin',
+                "items" => $quoteItems
             ),
             'platform' => array(
                 'name' => "Magento",
